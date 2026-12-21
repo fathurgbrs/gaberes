@@ -1,0 +1,11 @@
+[package]
+name = "xapu"
+description = "Xbox Audio Processing Unit (xapu.dll) shim for Windows x64."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "xapu"
+crate-type = ["cdylib"]

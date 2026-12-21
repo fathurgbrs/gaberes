@@ -1,0 +1,12 @@
+[package]
+name = "gaberes-gpu"
+description = "D3D12 translation, 4GB VRAM frame-pacing governor, and Maroon overlay compositor."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+gaberes-core.workspace = true
+gaberes-vram.workspace = true
+gaberes-overlay.workspace = true

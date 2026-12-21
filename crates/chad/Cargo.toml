@@ -1,0 +1,11 @@
+[package]
+name = "chad"
+description = "Xbox Scarlett CHAD / XMA2 hardware audio decoder shim DLL."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "chad"
+crate-type = ["cdylib"]

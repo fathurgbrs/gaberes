@@ -1,0 +1,12 @@
+[package]
+name = "gaberes-vram"
+description = "Strict 4GB VRAM budget governor & 32GB DDR4 spillover allocator for RTX 3050 Laptop."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+gaberes-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true

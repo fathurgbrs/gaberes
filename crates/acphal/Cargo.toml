@@ -1,0 +1,11 @@
+[package]
+name = "acphal"
+description = "Xbox Scarlett Audio Co-Processor HAL (AcpHal.dll) shim for Windows x64."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "acphal"
+crate-type = ["cdylib"]

@@ -1,0 +1,12 @@
+[package]
+name = "gaberes-hle"
+description = "High-Level Emulation runtime, DirectStorage 32GB RAM staging, and F9/F10 hotkey router."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+gaberes-core.workspace = true
+gaberes-vram.workspace = true
+gaberes-overlay.workspace = true

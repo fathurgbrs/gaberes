@@ -1,0 +1,11 @@
+[package]
+name = "d3d12_xs"
+description = "Direct3D 12.X (Xbox Scarlett) to Windows D3D12 forwarding shim DLL."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "d3d12_xs"
+crate-type = ["cdylib"]
