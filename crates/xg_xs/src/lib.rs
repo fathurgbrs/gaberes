@@ -31,7 +31,7 @@ static mut DEFAULT_XG_COMPUTER: XgComputerObject = XgComputerObject {
 };
 
 #[unsafe(no_mangle)]
-pub unsafe extern "system" fn XGCreateTexture1DComputer(
+pub unsafe extern "system" fn XGCreateTextureComputer(
     _desc: *const c_void,
     out_computer: *mut *mut XgComputerObject,
 ) -> HRESULT {
@@ -41,42 +41,55 @@ pub unsafe extern "system" fn XGCreateTexture1DComputer(
         }
     }
     S_OK
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XGCreateTexture1DComputer(
+    desc: *const c_void,
+    out_computer: *mut *mut XgComputerObject,
+) -> HRESULT {
+    unsafe { XGCreateTextureComputer(desc, out_computer) }
 }
 
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn XGCreateTexture2DComputer(
-    _desc: *const c_void,
+    desc: *const c_void,
     out_computer: *mut *mut XgComputerObject,
 ) -> HRESULT {
-    if !out_computer.is_null() {
-        unsafe {
-            *out_computer = core::ptr::addr_of_mut!(DEFAULT_XG_COMPUTER);
-        }
-    }
-    S_OK
+    unsafe { XGCreateTextureComputer(desc, out_computer) }
 }
 
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn XGCreateTexture3DComputer(
-    _desc: *const c_void,
+    desc: *const c_void,
     out_computer: *mut *mut XgComputerObject,
 ) -> HRESULT {
-    if !out_computer.is_null() {
-        unsafe {
-            *out_computer = core::ptr::addr_of_mut!(DEFAULT_XG_COMPUTER);
-        }
-    }
-    S_OK
+    unsafe { XGCreateTextureComputer(desc, out_computer) }
 }
 
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn XGCreateBufferComputer(
-    _desc: *const c_void,
+    desc: *const c_void,
     out_computer: *mut *mut XgComputerObject,
 ) -> HRESULT {
-    if !out_computer.is_null() {
+    unsafe { XGCreateTextureComputer(desc, out_computer) }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XGSuggestSwizzleMode(
+    _dimension: u32,
+    _format: u32,
+    _width: u64,
+    _height: u32,
+    _depth_or_array: u16,
+    _mip_levels: u16,
+    _sample_count: u32,
+    _bind_flags: u32,
+    out_swizzle_mode: *mut u32,
+) -> HRESULT {
+    if !out_swizzle_mode.is_null() {
         unsafe {
-            *out_computer = core::ptr::addr_of_mut!(DEFAULT_XG_COMPUTER);
+            *out_swizzle_mode = 0;
         }
     }
     S_OK
@@ -99,6 +112,15 @@ pub unsafe extern "system" fn XGComputeOptimalSwizzle(
             *out_swizzle = 0;
         }
     }
+    S_OK
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XGValidateSwizzleMode(
+    _dimension: u32,
+    _format: u32,
+    _swizzle_mode: u32,
+) -> HRESULT {
     S_OK
 }
 

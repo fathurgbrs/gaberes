@@ -299,8 +299,28 @@ pub unsafe extern "system" fn XMemVirtualQuery(
 }
 
 // -----------------------------------------------------------------------------
-// Working Set & Memory Statistics API (XMemGetWorkingSetStatistics, etc.)
+// Working Set, Tools Memory & Memory Statistics API
 // -----------------------------------------------------------------------------
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XMemIsToolsMemAvailable() -> i32 {
+    0 // FALSE (Retail/Title mode on PC)
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XMemTransferMemory(
+    destination: *mut c_void,
+    source: *const c_void,
+    length: usize,
+    _flags: u32,
+) -> i32 {
+    if !destination.is_null() && !source.is_null() && length > 0 {
+        unsafe {
+            core::ptr::copy_nonoverlapping(source as *const u8, destination as *mut u8, length);
+        }
+    }
+    0 // S_OK
+}
 
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn XMemGetWorkingSetStatistics(
@@ -308,7 +328,6 @@ pub unsafe extern "system" fn XMemGetWorkingSetStatistics(
 ) -> i32 {
     if !out_stats.is_null() {
         let allocated = TOTAL_ALLOCATED.load(Ordering::Relaxed) as u64;
-        // Report 13.5 GB title usable memory (matching Scarlett/32GB DDR4 host profile)
         let title_usable: u64 = 13_824 * 1024 * 1024;
         let total_phys: u64 = 32_768 * 1024 * 1024;
         let current_ws = allocated.max(256 * 1024 * 1024);
@@ -394,7 +413,7 @@ pub unsafe extern "system" fn XMemGetTitleMemoryStatistics(
 }
 
 // -----------------------------------------------------------------------------
-// Xbox Scarlett Physical Pages & Title Memory API
+// Xbox Scarlett Physical Pages & Scatter Mapping API
 // -----------------------------------------------------------------------------
 
 #[unsafe(no_mangle)]
@@ -481,7 +500,25 @@ pub unsafe extern "system" fn XMemMapPhysicalPages(
 }
 
 #[unsafe(no_mangle)]
+pub unsafe extern "system" fn XMemMapPhysicalPagesScatter(
+    virtual_address: *mut c_void,
+    number_of_pages: usize,
+    protect: u32,
+    page_array: *const usize,
+) -> *mut c_void {
+    unsafe { XMemMapPhysicalPages(virtual_address, number_of_pages, protect, page_array) }
+}
+
+#[unsafe(no_mangle)]
 pub unsafe extern "system" fn XMemUnmapPhysicalPages(
+    _virtual_address: *mut c_void,
+    _number_of_pages: usize,
+) -> i32 {
+    1
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn XMemUnmapPhysicalPagesScatter(
     _virtual_address: *mut c_void,
     _number_of_pages: usize,
 ) -> i32 {
